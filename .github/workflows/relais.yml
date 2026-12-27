@@ -7,6 +7,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
     steps:
       - id: v
         run: echo "version=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
@@ -15,5 +17,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - env:
-          VERSION: ${{ steps.v.outputs.version }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: echo "Version [$VERSION]"
