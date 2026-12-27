@@ -1,0 +1,19 @@
+name: Relais
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - id: v
+        run: echo "version=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: echo "Version [$VERSION]"
