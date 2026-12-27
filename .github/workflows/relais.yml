@@ -12,8 +12,14 @@ jobs:
     steps:
       - id: v
         run: echo "version=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
-  deploy:
+  test:
     needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - id: t
+        run: echo "This is just a test."
+  deploy:
+    needs: [test, build]
     runs-on: ubuntu-latest
     steps:
       - env:
