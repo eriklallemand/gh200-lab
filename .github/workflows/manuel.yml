@@ -1,0 +1,11 @@
+name: Manuel
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  dire:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          REF: ${{ github.ref_name }}
+        run: echo "Version A, lancée sur $REF"
